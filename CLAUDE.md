@@ -4,7 +4,8 @@ Portfolio personnel de Hamed Diakité (étudiant en Master 2 Ingénierie Data & 
 pour sa recherche de **stage DevOps / cloud**. Site statique Next.js, contenu en fichiers, déployé sur Cloudflare Pages.
 Hamed est le seul à modifier le site. Langue de l'interface, du contenu, des commits et des échanges : **français**.
 
-La suite du travail (étapes 2 à 4) est détaillée dans [`docs/feuille-de-route.md`](docs/feuille-de-route.md). Lis-la avant de commencer.
+La suite du travail : décisions dans [`docs/feuille-de-route.md`](docs/feuille-de-route.md), plan détaillé (lots, tâches,
+critères de fin, actions réservées à Hamed) dans [`docs/plan-implementation.md`](docs/plan-implementation.md). Lis les deux avant de commencer.
 
 ## Commandes
 
@@ -86,4 +87,4 @@ Règles (implémentées dans `lib/content.ts`, à respecter partout, y compris d
 - ✅ Site complet : accueil, 9 projets, pages projet, parcours structuré, CV téléchargeable, effets de défilement.
 - ✅ Étape 1 : contenu restructuré en trois niveaux, `visible`, `depot`, validation à deux niveaux.
 - ⏭️ Étape 2 : dépôt GitHub + Cloudflare Pages (`*.pages.dev`). Étape 3 : `/admin` (Decap CMS, brouillons). Étape 4 : import d'un dépôt.
-  Détails : `docs/feuille-de-route.md`.
+  Plan : `docs/plan-implementation.md` (lots 2A → 5).
