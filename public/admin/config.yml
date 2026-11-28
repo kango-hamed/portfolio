@@ -1,0 +1,265 @@
+# Configuration de Decap CMS (https://decapcms.org/docs/configuration-options/).
+# Doit correspondre EXACTEMENT aux schémas de lib/content.ts : `npm test` et `npm run verifier-cms` le contrôlent.
+# base_url et site_url sont fixés par index.html d'après le domaine courant.
+
+backend:
+  name: github
+  repo: kango-hamed/portfolio
+  branch: main
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Ajout de {{collection}} « {{slug}} »"
+    update: "Mise à jour de {{collection}} « {{slug}} »"
+    delete: "Suppression de {{collection}} « {{slug}} »"
+    uploadMedia: "Ajout du média « {{path}} »"
+    deleteMedia: "Suppression du média « {{path}} »"
+
+# Brouillon d'abord : « Enregistrer » crée une branche cms/<collection>/<slug> et une pull request ;
+# Cloudflare Pages en construit un aperçu ; « Publier » fusionne dans main (= mise en ligne).
+publish_mode: editorial_workflow
+locale: fr
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: projets
+    label: Projets
+    label_singular: Projet
+    description: >-
+      Un projet masqué (Visible en ligne : non) n'apparaît que dans les aperçus, avec la pastille « Masqué ».
+      Un projet visible doit avoir titre, catégorie, accroche, résumé, points, stack et points forts :
+      sinon l'aperçu échoue et indique le champ manquant.
+      Importer un dépôt GitHub : menu « Importer un dépôt GitHub » ou GitHub → Actions → « Importer ce dépôt ».
+    folder: content/projets
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    identifier_field: nom
+    summary: "{{nom}} — {{statut}}"
+    sortable_fields: [ordre, nom]
+    preview_path: "projets/{{slug}}/"
+    media_folder: /public/media/{{slug}}
+    public_folder: /media/{{slug}}
+    fields:
+      - { name: nom, label: Nom court, hint: "Nom affiché sur la carte (ex. MUSIA)", widget: string }
+      - { name: titre, label: Titre, hint: "Titre complet de la page projet", widget: string, required: false }
+      - { name: ordre, label: Ordre, hint: "Position sur la page d'accueil (1 = en premier)", widget: number, value_type: int, default: 99, required: false }
+      - { name: visible, label: Visible en ligne, hint: "Non = brouillon, visible seulement dans les aperçus", widget: boolean, default: false }
+      - { name: depot, label: "Dépôt GitHub source (owner/repo)", hint: "Ex. kango-hamed/aeemci-studio. Sert à l'import, évite les doublons.", widget: string, required: false }
+      - name: icone
+        label: Icône
+        widget: select
+        default: docs
+        options: [robot, leaf, print, chat, card, nodes, cube, lambda, talk, calc, rfid, docs, palette, affiche]
+      - name: accent
+        label: Couleur d'accent
+        hint: "Orange = matériel, IoT, robotique ; bleu = logiciel, web, data"
+        widget: select
+        default: bleu
+        options: [bleu, orange]
+      - { name: categorie, label: Catégorie, hint: "Ex. Robotique, DevOps, Web", widget: string, required: false }
+      - { name: statut, label: Statut, hint: "Ex. En production, Prototype fonctionnel", widget: string, required: false }
+      - name: filtres
+        label: Filtres
+        hint: "Boutons de filtre de la page d'accueil où ce projet apparaît"
+        widget: select
+        multiple: true
+        required: false
+        options: [devops, backend, web, mobile, iot, robot, data, ia]
+      - { name: accroche, label: Accroche, hint: "Une phrase courte. Le mot entre *étoiles* est mis en bleu.", widget: string, required: false }
+      - { name: resume, label: Résumé, hint: "Deux ou trois phrases, affichées sur la carte et en tête de page", widget: text, required: false }
+      - { name: lien, label: Démo en ligne (URL), widget: string, required: false }
+      - { name: code, label: Code source (URL d'un dépôt public), widget: string, required: false }
+      - name: points
+        label: Points de la carte
+        hint: "3 ou 4 points courts"
+        widget: list
+        required: false
+        field: { name: point, label: Point, widget: string }
+      - name: stack
+        label: Stack (carte)
+        hint: "Technologies principales, 4 à 6"
+        widget: list
+        required: false
+        field: { name: tech, label: Technologie, widget: string }
+      - name: stackDetail
+        label: Stack détaillée (page projet)
+        widget: list
+        required: false
+        summary: "{{fields.groupe}}"
+        fields:
+          - { name: groupe, label: Groupe, widget: string }
+          - name: techs
+            label: Technologies
+            widget: list
+            field: { name: tech, label: Technologie, widget: string }
+      - name: fonctionnalites
+        label: Points forts
+        widget: list
+        required: false
+        summary: "{{fields.titre}}"
+        fields:
+          - { name: titre, label: Titre, widget: string }
+          - { name: texte, label: Texte, widget: text }
+      - name: architecture
+        label: Architecture
+        hint: "Une ou plusieurs chaînes d'étapes (ex. « Chaîne vocale » : Micro → Vosk → Whisper…)"
+        widget: list
+        required: false
+        summary: "{{fields.ligne}}"
+        fields:
+          - { name: ligne, label: Nom de la chaîne, widget: string }
+          - name: etapes
+            label: Étapes
+            widget: list
+            summary: "{{fields.nom}} ({{fields.role}})"
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: role, label: Rôle, widget: string }
+      - name: defis
+        label: Défis
+        widget: list
+        required: false
+        summary: "{{fields.titre}}"
+        fields:
+          - { name: titre, label: Titre, widget: string }
+          - { name: texte, label: Texte, widget: text }
+      - name: suite
+        label: La suite
+        widget: list
+        required: false
+        field: { name: etape, label: Étape, widget: string }
+      - name: medias
+        label: Médias (démonstration)
+        hint: >-
+          Le premier média qui fournit une image sert de couverture. Un média sans fichier est ignoré.
+          Vidéos : à héberger sur Cloudflare R2 (limite de 25 Mo par fichier sur Pages), coller l'URL.
+        widget: list
+        required: false
+        summary: "{{fields.type}} — {{fields.legende}}"
+        fields:
+          - { name: type, label: Type, widget: select, options: [image, video], default: image }
+          - { name: legende, label: Légende, widget: string, required: false }
+          - { name: fichier, label: "Fichier ou URL", widget: file, required: false, choose_url: true }
+          - { name: poster, label: "Image d'aperçu (vidéo)", widget: image, required: false }
+      - { name: body, label: Description longue, hint: "Affichée sur la page projet si elle diffère du résumé", widget: markdown, required: false }
+
+  - name: parcours
+    label: Parcours
+    label_singular: Élément de parcours
+    description: "Formations, expériences, engagements et compétitions. La période et le tri sont calculés automatiquement."
+    folder: content/parcours
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    identifier_field: titre
+    summary: "{{titre}} ({{type}}, {{debut}})"
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: type, label: Type, widget: select, options: [formation, experience, engagement, competition] }
+      - { name: structure, label: Structure, hint: "École, entreprise, association…", widget: string, required: false }
+      - { name: lieu, label: Lieu, widget: string, required: false }
+      - name: debut
+        label: Début
+        hint: "AAAA ou AAAA-MM (ex. 2025-09)"
+        widget: string
+        pattern: ['^\d{4}(-(0[1-9]|1[0-2]))?$', "Format attendu : AAAA ou AAAA-MM"]
+      - name: fin
+        label: Fin
+        hint: "AAAA, AAAA-MM, « en cours », ou vide pour un événement ponctuel"
+        widget: string
+        required: false
+        pattern: ['^(\d{4}(-(0[1-9]|1[0-2]))?|en cours)?$', "Format attendu : AAAA, AAAA-MM ou en cours"]
+      - name: projets
+        label: Projets liés
+        widget: relation
+        collection: projets
+        value_field: "{{slug}}"
+        search_fields: [nom, titre]
+        display_fields: [nom]
+        multiple: true
+        required: false
+      - { name: visible, label: Visible en ligne, widget: boolean, default: true }
+      - { name: body, label: Description, widget: markdown, required: false }
+
+  - name: profil
+    label: Profil
+    description: "Identité, bio, contacts, CV, compétences et « En ce moment »."
+    delete: false
+    files:
+      - name: profil
+        label: Infos personnelles
+        file: content/profil.json
+        format: json
+        fields:
+          - { name: nom, label: Nom complet, widget: string }
+          - { name: prenom, label: Prénom, widget: string }
+          - { name: nomFamille, label: Nom de famille, widget: string }
+          - { name: role, label: Rôle, hint: "Ligne sous le nom dans le hero", widget: string }
+          - { name: bio, label: Bio, widget: text }
+          - { name: recherche, label: Recherche, hint: "Ex. Disponible pour un stage DevOps / cloud", widget: string }
+          - name: bandeau
+            label: Bandeau
+            hint: "{projets} est remplacé par le nombre de projets affichés"
+            widget: list
+            summary: "{{fields.avant}} {{fields.valeur}}"
+            fields:
+              - { name: avant, label: Texte, widget: string }
+              - { name: valeur, label: Valeur (en gras), widget: string }
+          - name: contact
+            label: Contact
+            widget: object
+            hint: "Pas de téléphone ni d'adresse sur le site : ils restent dans le CV."
+            fields:
+              - { name: email, label: E-mail, widget: string }
+              - { name: github, label: GitHub (URL), widget: string }
+              - { name: githubLabel, label: GitHub (texte affiché), widget: string }
+              - { name: linkedin, label: LinkedIn (URL), widget: string }
+              - { name: linkedinLabel, label: LinkedIn (texte affiché), widget: string }
+              - { name: codingame, label: CodinGame (URL), widget: string }
+              - { name: codingameLabel, label: CodinGame (texte affiché), widget: string }
+          - name: cv
+            label: CV
+            widget: object
+            fields:
+              - name: fichier
+                label: Fichier PDF
+                hint: "Envoyer le PDF sous le nom exact Hamed-Diakite-CV.pdf (il remplace l'ancien)"
+                widget: file
+                media_folder: /public/cv
+                public_folder: /cv
+              - { name: majLe, label: Mis à jour le, hint: "AAAA-MM", widget: string, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', "Format attendu : AAAA-MM"] }
+          - name: filtres
+            label: Filtres de la page d'accueil
+            hint: "Le premier (id « all ») affiche tout. Ajouter un filtre ici demande aussi de l'ajouter dans config.yml (npm run verifier-cms le signale)."
+            widget: list
+            summary: "{{fields.label}} ({{fields.id}})"
+            fields:
+              - { name: id, label: Identifiant, widget: string }
+              - { name: label, label: Libellé, widget: string }
+          - name: competences
+            label: Compétences
+            widget: list
+            summary: "{{fields.groupe}}"
+            fields:
+              - { name: groupe, label: Groupe, widget: string }
+              - name: techs
+                label: Technologies maîtrisées
+                widget: list
+                field: { name: tech, label: Technologie, widget: string }
+              - name: apprentissage
+                label: En apprentissage
+                widget: list
+                required: false
+                field: { name: tech, label: Technologie, widget: string }
+          - name: maintenant
+            label: En ce moment
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Texte, widget: text }

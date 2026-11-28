@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Portfolio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!--
+    Interface d'administration : Decap CMS (version épinglée), configuré par config.yml.
+    Le domaine (production ou aperçu *.pages.dev) est lu au chargement : base_url et site_url n'ont pas à être
+    recopiés dans config.yml, et l'authentification passe par /api/auth du même domaine (functions/api/).
+  -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+  <script>
+    (function () {
+      var site = window.location.origin;
+      CMS.init({
+        config: {
+          backend: {
+            name: 'github',
+            repo: 'kango-hamed/portfolio',
+            branch: 'main',
+            base_url: site,
+            auth_endpoint: 'api/auth',
+          },
+          site_url: site,
+          display_url: site,
+        },
+      });
+      // Lien vers le workflow GitHub Actions « Importer ce dépôt » (lot 4B), si la version de Decap le permet.
+      if (typeof CMS.registerAdditionalLink === 'function') {
+        CMS.registerAdditionalLink({
+          id: 'importer-depot',
+          title: 'Importer un dépôt GitHub',
+          data: 'https://github.com/kango-hamed/portfolio/actions/workflows/importer-depot.yml',
+          options: { icon: 'page' },
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

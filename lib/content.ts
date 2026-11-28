@@ -179,6 +179,9 @@ export type Profil = z.output<typeof profilSchema>;
 export const lireProfil = memo((): Profil =>
   valider(profilSchema, JSON.parse(fs.readFileSync(path.join(ROOT, 'profil.json'), 'utf8')), nomFichier('profil.json')));
 
+/** Schémas exposés pour les tests (correspondance avec public/admin/config.yml) et le script d'import. */
+export const schemas = { projet: projetSouple, projetVisible: projetStrict, parcours: parcoursSchema, profil: profilSchema };
+
 /* ------------------------------ Utilitaires -------------------------- */
 export { icones };
 export const COULEURS = { bleu: '#6f9bff', orange: '#f28c28' } as const;
