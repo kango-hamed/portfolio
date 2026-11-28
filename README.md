@@ -114,10 +114,18 @@ public/                     fichiers servis tels quels (cv/, media/, favicon)
 .github/workflows/build.yml vérifie que le site se construit à chaque push
 ```
 
-## Déploiement
+## Déploiement (Cloudflare Pages)
 
-`npm run build` produit un dossier `out/` de fichiers statiques : n'importe quel serveur web peut le servir.
-Hébergeur : à choisir entre Cloudflare Pages, Vercel et Render (voir la comparaison dans la conversation).
-Réglages communs : commande de build `npm run build`, dossier publié `out`, Node 22.
+Le site est hébergé sur **Cloudflare Pages**, relié au dépôt GitHub `kango-hamed/portfolio` :
+
+- **Production** : chaque push (ou fusion de PR) sur `main` reconstruit et publie le site en 1–2 minutes.
+- **Aperçus** : chaque autre branche reçoit sa propre URL `https://<branche>.<projet>.pages.dev`, où les éléments
+  masqués apparaissent avec la pastille « Masqué ». C'est ce qui sert de brouillon.
+- **Contrôle** : GitHub Actions (`.github/workflows/build.yml`) lance `npm test` puis `npm run build` sur chaque PR.
+
+Réglages du projet Cloudflare : build `npm run build`, dossier publié `out`, variables `NODE_VERSION=22` et
+`NEXT_TELEMETRY_DISABLED=1` (Production et Preview), `SITE_URL=https://<projet>.pages.dev` (Production).
+`public/_headers` règle le cache (fichiers `/_next/static` gardés un an) et quelques en-têtes de sécurité.
+Le log de build affiche `[portfolio] Cloudflare Pages — branche « … »` : c'est ainsi qu'on vérifie qu'un aperçu sait qu'il en est un.
 
 `{projets}` dans le bandeau de `content/profil.json` est remplacé automatiquement par le nombre de projets.
