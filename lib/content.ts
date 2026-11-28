@@ -15,7 +15,10 @@ import iconesJson from '@/data/icones.json';
  * Validation : stricte pour ce qui est visible, souple pour un brouillon masqué (incomplet accepté).
  * ====================================================================== */
 
-const ROOT = path.join(process.cwd(), 'content');
+/** Dossier du contenu : content/ par défaut ; PORTFOLIO_CONTENT_DIR permet de pointer ailleurs (tests, fixtures). */
+const ROOT = path.resolve(process.cwd(), process.env.PORTFOLIO_CONTENT_DIR || 'content');
+/** Chemin affiché dans les messages d'erreur, relatif au projet (ex. content/projets/musia.md). */
+const nomFichier = (...p: string[]) => path.relative(process.cwd(), path.join(ROOT, ...p)).split(path.sep).join('/');
 
 /** Aperçu = npm run dev, ou un déploiement Cloudflare Pages d'une autre branche que main. */
 const branche = process.env.CF_PAGES_BRANCH;
@@ -33,7 +36,7 @@ const memo = <T,>(f: () => T) => {
 const lire = (dossier: string) =>
   fs.existsSync(path.join(ROOT, dossier))
     ? fs.readdirSync(path.join(ROOT, dossier)).filter((f) => f.endsWith('.md')).sort()
-        .map((f) => ({ f: `content/${dossier}/${f}`, slug: f.replace(/\.md$/, ''), ...matter(fs.readFileSync(path.join(ROOT, dossier, f), 'utf8')) }))
+        .map((f) => ({ f: nomFichier(dossier, f), slug: f.replace(/\.md$/, ''), ...matter(fs.readFileSync(path.join(ROOT, dossier, f), 'utf8')) }))
     : [];
 
 function valider<T>(schema: z.ZodType<T>, data: unknown, fichier: string): T {
@@ -174,7 +177,7 @@ const profilSchema = z.object({
 });
 export type Profil = z.output<typeof profilSchema>;
 export const lireProfil = memo((): Profil =>
-  valider(profilSchema, JSON.parse(fs.readFileSync(path.join(ROOT, 'profil.json'), 'utf8')), 'content/profil.json'));
+  valider(profilSchema, JSON.parse(fs.readFileSync(path.join(ROOT, 'profil.json'), 'utf8')), nomFichier('profil.json')));
 
 /* ------------------------------ Utilitaires -------------------------- */
 export { icones };

@@ -1,5 +1,5 @@
 # Vérifie à chaque push / pull request que le site se construit
-# (fiches projets valides, TypeScript OK, export statique généré).
+# (tests du contenu, fiches projets valides, TypeScript OK, export statique généré).
 name: build
 on:
   push:
@@ -9,16 +9,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: out/
