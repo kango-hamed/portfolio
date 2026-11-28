@@ -15,11 +15,15 @@ npm run dev        # http://localhost:3000 — relit le contenu à chaque requê
 npm run build      # export statique dans out/ ; échoue si une fiche de contenu est invalide
 npm start          # sert out/ (npx serve)
 npm run check      # tsc --noEmit
+npm test           # vitest : contenu, OAuth, correspondance config.yml ↔ schémas, import
+npm run verifier-cms               # icônes et filtres de public/admin/config.yml = data/icones.json et profil.json
+npm run importer -- owner/repo [--sec]   # import d'un dépôt en brouillon (Node ≥ 22.18 exécute le .mts/.ts directement)
 PORTFOLIO_APERCU=1 npm run build   # build « aperçu » : inclut les éléments masqués (visible: false)
 ```
 
-Toujours lancer `npm run build` après une modification : c'est lui qui valide le contenu (zod) et TypeScript.
-Il n'y a pas encore de tests automatisés ; vérifier à la main les pages concernées (accueil, une page projet).
+Toujours lancer `npm test` puis `npm run build` après une modification : le build valide le contenu (zod) et TypeScript.
+Vérifier aussi à la main les pages concernées (accueil, une page projet).
+Le paquet est en ESM (`"type": "module"`) ; les imports entre fichiers .ts lus par Node (scripts) portent l'extension `.ts`.
 
 ## Architecture
 
@@ -36,6 +40,11 @@ Il n'y a pas encore de tests automatisés ; vérifier à la main les pages conce
   titres de section `[data-hud]` dont les lettres voyagent, croix aux coins des `.frame`, apparition `.rv`. Retourne une fonction de nettoyage.
 - `lib/gallery.ts` — galerie de démonstration (vidéo/image, miniatures, flèches clavier, agrandissement).
 - `app/globals.css` — tout le style (pas de Tailwind). Variables de couleur en tête.
+- `public/admin/` — Decap CMS 3.18 (`editorial_workflow`) ; `config.yml` doit refléter **exactement** les schémas de
+  `lib/content.ts` (contrôlé par `tests/cms.test.ts` et `npm run verifier-cms`). Toute modification d'un schéma → config.yml aussi.
+- `functions/api/{auth,callback}.ts` + `lib/oauth.ts` — OAuth GitHub pour Decap (Cloudflare Pages Functions).
+- `lib/import.ts` + `scripts/importer-depot.mts` + `.github/workflows/importer-depot.yml` — import d'un dépôt en brouillon
+  (`cms/projets/<slug>` + PR `decap-cms/draft`), pré-rédaction Groq filtrée par un garde-fou anti-invention.
 
 ## Contenu — trois niveaux, tous dans `content/`
 
@@ -86,5 +95,9 @@ Règles (implémentées dans `lib/content.ts`, à respecter partout, y compris d
 
 - ✅ Site complet : accueil, 9 projets, pages projet, parcours structuré, CV téléchargeable, effets de défilement.
 - ✅ Étape 1 : contenu restructuré en trois niveaux, `visible`, `depot`, validation à deux niveaux.
-- ⏭️ Étape 2 : dépôt GitHub + Cloudflare Pages (`*.pages.dev`). Étape 3 : `/admin` (Decap CMS, brouillons). Étape 4 : import d'un dépôt.
-  Plan : `docs/plan-implementation.md` (lots 2A → 5).
+- ✅ Lots 2A → 4B codés (dépôt public `kango-hamed/portfolio`, CI, tests, Cloudflare, `/admin`, OAuth, import) ;
+  PR empilées #1 → #8 à fusionner dans l'ordre.
+- ⏭️ Actions de Hamed puis vérifications en ligne : projet Cloudflare Pages, OAuth App + secrets, secrets d'import,
+  tests sur PC et téléphone (critères de fin des lots 2C, 3C, 4B dans `docs/plan-implementation.md`).
+  Points ⚠️ restant à vérifier : `CF_PAGES_BRANCH` au build, Functions déployées avec sortie `out`, lien d'aperçu dans Decap,
+  PR d'import visible dans le flux éditorial. Reports : `docs/a-faire.md`.

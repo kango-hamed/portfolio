@@ -7,7 +7,41 @@ npm install        # une seule fois
 npm run dev        # aperçu local sur http://localhost:3000 (rechargement automatique)
 npm run build      # génère le site final, 100 % statique, dans out/
 npm start          # sert out/ pour vérifier avant de déployer
+npm test           # tests du contenu, de l'OAuth, de config.yml et de l'import
+npm run verifier-cms                       # listes de /admin synchronisées avec icônes et filtres
+npm run importer -- kango-hamed/depot      # importe un dépôt en brouillon (--sec : sans IA)
 ```
+
+## Mettre à jour le site (depuis le PC ou le téléphone)
+
+Tout passe par **`https://<projet>.pages.dev/admin/`** (Decap CMS), connecté à GitHub.
+
+1. **Se connecter** : « Se connecter avec GitHub » (compte `kango-hamed`). Une fenêtre GitHub s'ouvre puis se ferme.
+2. **Modifier** un projet, une fiche de parcours ou le profil, puis **Enregistrer** : rien ne part en ligne.
+   Decap crée une branche `cms/<collection>/<élément>` et une pull request : c'est le **brouillon**.
+3. **Aperçu** : Cloudflare construit la branche en 1–2 minutes. L'adresse est `https://<branche>.<projet>.pages.dev`
+   (les `/` deviennent `-`), visible aussi dans la PR GitHub ; Decap peut afficher un lien « Voir l'aperçu ».
+   Les éléments masqués y apparaissent avec la pastille « Masqué ».
+4. **Publier** : dans Decap, passer le brouillon en « Prêt », puis **Publier** → fusion dans `main` → production en 1–2 minutes.
+   Refuser un brouillon : le supprimer dans Decap (ou fermer la PR).
+5. **Importer un dépôt GitHub** : GitHub → dépôt `portfolio` → **Actions** → **Importer ce dépôt** → *Run workflow*,
+   saisir `kango-hamed/<dépôt>`. (Depuis le téléphone : app GitHub → dépôt → Actions.) Un brouillon masqué pré-rempli
+   apparaît (dans Decap ou comme PR) : relire l'accroche et les points proposés par l'IA, compléter, passer `visible: true`, publier.
+6. **Médias** : images envoyées depuis Decap dans `public/media/<projet>/`. Les **vidéos** (> 25 Mo refusé par Pages) vont
+   sur un stockage objet ; coller leur URL dans « Fichier ou URL ».
+7. **CV** : Profil → CV → envoyer le PDF sous le nom exact `Hamed-Diakite-CV.pdf`.
+
+**Si un aperçu échoue** : ouvrir la PR GitHub → onglet *Checks* (ou le déploiement Cloudflare) → le log indique le fichier
+et le champ fautif, par exemple `content/projets/x.md invalide : accroche — obligatoire pour un projet visible`.
+Corriger dans Decap et réenregistrer.
+
+**Où sont les secrets** (jamais dans le dépôt) :
+
+| Secret | Où | Sert à |
+|---|---|---|
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Cloudflare Pages → Settings → Variables and Secrets (Production) | connexion à `/admin` (OAuth App GitHub) |
+| `IMPORT_GITHUB_TOKEN` | GitHub → Settings → Secrets and variables → Actions | lire tes dépôts (privés compris) pendant l'import |
+| `GROQ_API_KEY` | idem | pré-rédaction IA de l'import |
 
 ## Où modifier quoi
 
@@ -111,7 +145,12 @@ app/page.tsx                accueil
 app/projets/[slug]/page.tsx page de chaque projet (générée pour chaque .md)
 app/globals.css             styles et charte
 public/                     fichiers servis tels quels (cv/, media/, favicon)
-.github/workflows/build.yml vérifie que le site se construit à chaque push
+.github/workflows/build.yml tests + verifier-cms + build à chaque push / PR
+.github/workflows/importer-depot.yml  bouton « Importer ce dépôt »
+public/admin/               Decap CMS (index.html, config.yml)
+functions/api/              OAuth GitHub pour Decap (Cloudflare Pages Functions)
+lib/import.ts               import d'un dépôt (GitHub, Groq, garde-fou) ; CLI scripts/importer-depot.mts
+tests/                      tests vitest
 ```
 
 ## Déploiement (Cloudflare Pages)
