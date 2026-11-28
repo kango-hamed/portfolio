@@ -60,7 +60,7 @@ export default function Accueil() {
             ))}
           </div>
         </div>
-        <div className="strip">{profil.bandeau.map(([a, b]) => { const n = (t: string) => t.replace('{projets}', String(ps.length)); return <span key={a + b}>{n(a)} <b>{n(b)}</b></span>; })}</div>
+        <div className="strip">{profil.bandeau.map(({ avant: a, valeur: b }) => { const n = (t: string) => t.replace('{projets}', String(ps.length)); return <span key={a + b}>{n(a)} <b>{n(b)}</b></span>; })}</div>
       </div></section>
 
       <Section id="projets" num="01" titre="Projets" droite="Web · Mobile · IoT · Data · DevOps">
