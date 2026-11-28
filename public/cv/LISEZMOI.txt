@@ -1,0 +1,2 @@
+# Dépose ici ton CV sous le nom exact : Hamed-Diakite-CV.pdf
+# Tant que le fichier n’existe pas, les boutons « CV » sont masqués automatiquement.

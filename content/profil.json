@@ -1,0 +1,207 @@
+{
+  "nom": "Hamed Diakité",
+  "prenom": "Hamed",
+  "nomFamille": "Diakité",
+  "role": "DevOps / Cloud junior · CI/CD · Docker · AWS",
+  "bio": "Étudiant en Master 2 Ingénierie Data & Cloud Computing à l'ESATIC, Abidjan, avec une base en systèmes et réseaux. Je conteneurise des applications, j'automatise leur livraison avec GitHub Actions et je les exploite en production sur AWS, Oracle Cloud et Cloudflare.",
+  "recherche": "Disponible pour un stage DevOps / cloud",
+  "bandeau": [
+    [
+      "Basé à",
+      "Abidjan"
+    ],
+    [
+      "Master 2",
+      "Data & Cloud · ESATIC"
+    ],
+    [
+      "{projets}",
+      "projets"
+    ],
+    [
+      "5",
+      "compétitions"
+    ],
+    [
+      "Disponible pour un",
+      "stage DevOps"
+    ]
+  ],
+  "contact": {
+    "email": "hamed.diakite2022@esatic.edu.ci",
+    "github": "https://github.com/kango-hamed",
+    "githubLabel": "github.com/kango-hamed",
+    "linkedin": "https://www.linkedin.com/",
+    "linkedinLabel": "linkedin.com/in/votre-profil",
+    "codingame": "https://www.codingame.com/",
+    "codingameLabel": "kango-hamed"
+  },
+  "cv": {
+    "fichier": "/cv/Hamed-Diakite-CV.pdf",
+    "majLe": "2026-11"
+  },
+  "filtres": [
+    {
+      "id": "all",
+      "label": "Tous"
+    },
+    {
+      "id": "devops",
+      "label": "DevOps"
+    },
+    {
+      "id": "backend",
+      "label": "Backend"
+    },
+    {
+      "id": "web",
+      "label": "Web"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile"
+    },
+    {
+      "id": "iot",
+      "label": "IoT"
+    },
+    {
+      "id": "robot",
+      "label": "Robotique"
+    },
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "ia",
+      "label": "IA"
+    }
+  ],
+  "competences": [
+    {
+      "groupe": "Conteneurs & CI/CD",
+      "techs": [
+        "Docker (multi-étapes)",
+        "Docker Compose",
+        "GitHub Container Registry",
+        "GitHub Actions",
+        "Dependabot"
+      ],
+      "apprentissage": [
+        "Kubernetes"
+      ]
+    },
+    {
+      "groupe": "Cloud",
+      "techs": [
+        "AWS EC2",
+        "Oracle Cloud",
+        "Cloudflare R2 · Pages",
+        "Neon",
+        "Vercel",
+        "Render"
+      ],
+      "apprentissage": []
+    },
+    {
+      "groupe": "Systèmes & réseaux",
+      "techs": [
+        "Linux Ubuntu",
+        "SSH",
+        "Bash",
+        "cron",
+        "Caddy (reverse proxy, HTTPS)",
+        "Réseaux & télécoms (Licence SRIT)"
+      ],
+      "apprentissage": [
+        "CCNA"
+      ]
+    },
+    {
+      "groupe": "Exploitation",
+      "techs": [
+        "Healthchecks",
+        "Journaux",
+        "Limites de ressources",
+        "Sauvegardes pg_dump",
+        "Migrations automatisées",
+        "Retour arrière"
+      ],
+      "apprentissage": []
+    },
+    {
+      "groupe": "Langages",
+      "techs": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Bash",
+        "C / C++",
+        "Scala"
+      ],
+      "apprentissage": []
+    },
+    {
+      "groupe": "Backend & tests",
+      "techs": [
+        "Next.js",
+        "Fastify",
+        "NestJS",
+        "Express",
+        "FastAPI",
+        "Drizzle",
+        "Prisma",
+        "Vitest",
+        "Playwright"
+      ],
+      "apprentissage": []
+    },
+    {
+      "groupe": "Données & stockage",
+      "techs": [
+        "PostgreSQL",
+        "MongoDB",
+        "Neo4j",
+        "Supabase",
+        "Firebase",
+        "S3 (R2, SeaweedFS)",
+        "Spark",
+        "Power BI (DAX)"
+      ],
+      "apprentissage": []
+    },
+    {
+      "groupe": "Mobile, IA & embarqué",
+      "techs": [
+        "React Native",
+        "Expo",
+        "LangChain",
+        "API Groq",
+        "RAG",
+        "ROS 2",
+        "Raspberry Pi",
+        "Arduino"
+      ],
+      "apprentissage": []
+    }
+  ],
+  "maintenant": [
+    {
+      "titre": "Linux, un projet par semaine",
+      "texte": "Depuis le 23 novembre 2026 : administration Linux à la main, puis projets cloud et admin sys d'une semaine chacun."
+    },
+    {
+      "titre": "Réseau : CCNA",
+      "texte": "Inscription prévue à la formation Cisco CCNA de l'ESATIC, pour des bases réseau solides."
+    },
+    {
+      "titre": "Mes propres serveurs",
+      "texte": "AEEMCI Studio en production sur AWS EC2, l'API de Djoss CV sur Oracle Cloud, un Raspberry Pi 5 administré en SSH sans écran."
+    },
+    {
+      "titre": "ODC Champions 2026",
+      "texte": "Bot JavaScript en ligue Gold sur CodinGame et simulateur physique pour les qualifs du 3 décembre."
+    }
+  ]
+}
