@@ -1,0 +1,96 @@
+# « Importer ce dépôt » : crée un brouillon de projet à partir d'un dépôt GitHub.
+# Lancement : GitHub (web ou app mobile) → dépôt portfolio → Actions → « Importer ce dépôt » → Run workflow.
+#
+# Résultat : une branche cms/projets/<slug> et une pull request étiquetée decap-cms/draft, c'est-à-dire
+# un brouillon Decap (visible dans /admin → Flux éditorial) avec son aperçu Cloudflare.
+# Repli si Decap ne l'affiche pas : la PR elle-même sert de brouillon (fusionner = publier, fermer = refuser).
+#
+# Secrets (Settings → Secrets and variables → Actions) :
+#   IMPORT_GITHUB_TOKEN  jeton à grain fin, lecture seule (Contents + Metadata) sur tes dépôts ; utile pour les privés
+#   GROQ_API_KEY         clé Groq pour la pré-rédaction (sans elle, la fiche est créée sans IA)
+name: Importer ce dépôt
+on:
+  workflow_dispatch:
+    inputs:
+      depot:
+        description: "Dépôt à importer (owner/repo, ex. kango-hamed/mode-etude)"
+        required: true
+      ia:
+        description: "Pré-rédaction par IA (Groq)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: importer-depot
+  cancel-in-progress: false
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Créer la fiche
+        id: import
+        env:
+          DEPOT: ${{ inputs.depot }}
+          SEC: ${{ !inputs.ia && '--sec' || '' }}
+          IMPORT_GITHUB_TOKEN: ${{ secrets.IMPORT_GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/importer-depot.mts "$DEPOT" $SEC
+
+      - name: Refuser si ce brouillon a déjà été refusé
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHE: cms/projets/${{ steps.import.outputs.slug }}
+        run: |
+          if [ -n "$(gh pr list --head "$BRANCHE" --state closed --json number -q '.[].number')" ]; then
+            echo "::error::Une PR fermée existe déjà pour $BRANCHE : ce brouillon a été refusé. Supprime la branche ou rouvre la PR."
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            echo "::error::La branche $BRANCHE existe déjà : un brouillon est en cours pour ce projet."
+            exit 1
+          fi
+
+      # Une PR ouverte avec GITHUB_TOKEN ne déclenche pas le workflow build : on contrôle donc ici.
+      - name: Vérifier (tests + build aperçu)
+        run: npm test && npm run build
+        env:
+          PORTFOLIO_APERCU: 1
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Ouvrir le brouillon (branche + pull request)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ inputs.depot }}
+          SLUG: ${{ steps.import.outputs.slug }}
+          NOM: ${{ steps.import.outputs.nom }}
+        run: |
+          BRANCHE="cms/projets/$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add "content/projets/$SLUG.md"
+          git commit -m "Import du dépôt $DEPOT"
+          git push -u origin "$BRANCHE"
+          gh label create decap-cms/draft --color ededed --description "Brouillon Decap CMS" --force
+          gh pr create --base main --head "$BRANCHE" --label decap-cms/draft --title "Importer $NOM" --body "$(cat <<EOF
+          Brouillon créé par le workflow « Importer ce dépôt » à partir de [$DEPOT](https://github.com/$DEPOT).
+
+          - Fiche : \`content/projets/$SLUG.md\` (masquée : \`visible: false\`)
+          - À relire et compléter dans /admin (Flux éditorial) ou ici : accroche, points, points forts, catégorie, icône, médias.
+          - Pour publier : passer \`visible: true\`, puis Publier dans /admin (ou fusionner cette PR).
+          - Pour refuser : fermer cette PR.
+          EOF
+          )"
+          echo "### Brouillon créé : $BRANCHE" >> "$GITHUB_STEP_SUMMARY"
