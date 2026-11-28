@@ -12,6 +12,49 @@ npm run verifier-cms                       # listes de /admin synchronisées ave
 npm run importer -- kango-hamed/depot      # importe un dépôt en brouillon (--sec : sans IA)
 ```
 
+## Tester en local (avant de déployer)
+
+Trois façons de tester, de la plus simple à la plus complète. Chaque commande occupe un terminal ; `Ctrl+C` pour l'arrêter.
+
+**1. Modifier le contenu avec /admin, sans brouillons** — Decap écrit directement dans `content/` :
+
+```bash
+npm run dev        # terminal 1 : le site, http://localhost:3000
+npm run cms        # terminal 2 : le backend local de Decap
+```
+
+Ouvrir `http://localhost:3000/admin/index.html`, bouton **« Se connecter »** (pas de GitHub en local).
+Les changements apparaissent dans `git status` et sur le site en rechargeant la page.
+
+**2. Tout le circuit brouillon → aperçu → publication**, sur un clone de test (`.cms-test/`, ce dossier-ci n'est pas touché) :
+
+```bash
+npm run dev                      # terminal 1
+npm run cms -- --brouillons      # terminal 2
+```
+
+- « Enregistrer » crée la branche `cms/<collection>/<élément>` dans le clone (= la pull request en ligne).
+- Aperçu de ce brouillon, comme Cloudflare le construirait : `npm run apercu-local -- cms/projets/<élément>`, puis `npm start`.
+  Une fiche visible incomplète fait échouer cette commande avec le champ manquant, comme en ligne.
+- « Prêt » puis « Publier » fusionne la branche dans le `main` du clone. Pour repartir de zéro : supprimer `.cms-test/`.
+
+**3. La connexion GitHub de /admin** (`/api/auth`, `/api/callback`) :
+
+1. Créer une OAuth App GitHub **de développement** (Settings → Developer settings → OAuth Apps → New) :
+   Homepage `http://localhost:8788`, Authorization callback URL `http://localhost:8788/api/callback`.
+2. Créer à la racine un fichier `.dev.vars` (ignoré par git, ne jamais le committer) :
+   ```
+   GITHUB_CLIENT_ID=<Client ID de l'app de développement>
+   GITHUB_CLIENT_SECRET=<secret de l'app de développement>
+   ```
+3. `npm run build` puis `npm run serveur-local` → `http://localhost:8788/admin/`, « Se connecter avec GitHub ».
+   (`npm run cms` doit être arrêté : sinon Decap utilise le backend local.)
+   Attention : connecté ainsi, Decap travaille sur le **vrai** dépôt GitHub (branches et PR réelles).
+
+Ce qui ne se teste qu'en ligne : l'empaquetage de `functions/` par Cloudflare, les URL d'aperçu `*.pages.dev`,
+le lien « Voir l'aperçu » dans Decap, et le workflow « Importer ce dépôt » (il tourne sur GitHub Actions ;
+le script lui-même se teste en local avec `npm run importer -- owner/repo --sec`).
+
 ## Mettre à jour le site (depuis le PC ou le téléphone)
 
 Tout passe par **`https://<projet>.pages.dev/admin/`** (Decap CMS), connecté à GitHub.

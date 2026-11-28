@@ -8,6 +8,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <!-- Lien vers le workflow GitHub Actions « Importer ce dépôt » (Decap 3.18 n'a pas d'API pour ajouter un lien au menu). -->
+  <a href="https://github.com/kango-hamed/portfolio/actions/workflows/importer-depot.yml" target="_blank" rel="noopener"
+     style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:8px 12px;border-radius:6px;background:#0b0b0c;color:#f1f1ef;
+            font:500 13px/1.2 system-ui,sans-serif;text-decoration:none;border:1px solid #6f9bff">Importer un dépôt GitHub ↗</a>
   <!--
     Interface d'administration : Decap CMS (version épinglée), configuré par config.yml.
     Le domaine (production ou aperçu *.pages.dev) est lu au chargement : base_url et site_url n'ont pas à être
@@ -31,15 +35,6 @@
           display_url: site,
         },
       });
-      // Lien vers le workflow GitHub Actions « Importer ce dépôt » (lot 4B), si la version de Decap le permet.
-      if (typeof CMS.registerAdditionalLink === 'function') {
-        CMS.registerAdditionalLink({
-          id: 'importer-depot',
-          title: 'Importer un dépôt GitHub',
-          data: 'https://github.com/kango-hamed/portfolio/actions/workflows/importer-depot.yml',
-          options: { icon: 'page' },
-        });
-      }
     })();
   </script>
 </body>

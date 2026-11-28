@@ -18,6 +18,9 @@ npm run check      # tsc --noEmit
 npm test           # vitest : contenu, OAuth, correspondance config.yml ↔ schémas, import
 npm run verifier-cms               # icônes et filtres de public/admin/config.yml = data/icones.json et profil.json
 npm run importer -- owner/repo [--sec]   # import d'un dépôt en brouillon (Node ≥ 22.18 exécute le .mts/.ts directement)
+npm run cms [-- --brouillons]      # /admin en local (backend local Decap) ; --brouillons = clone .cms-test/ en mode git
+npm run apercu-local -- <branche>  # build « aperçu » d'une branche du clone .cms-test/
+npm run serveur-local              # sert out/ + functions/api/ sur :8788 (secrets OAuth de dev dans .dev.vars)
 PORTFOLIO_APERCU=1 npm run build   # build « aperçu » : inclut les éléments masqués (visible: false)
 ```
 

@@ -1,4 +1,4 @@
-import { COOKIE, type Contexte, pageResultat, redirection } from '../../lib/oauth';
+import { COOKIE, type Contexte, pageResultat, redirection } from '../../lib/oauth.ts';
 
 /** GET /api/auth : point de départ de la connexion GitHub ouvert par Decap dans une popup. */
 export const onRequestGet = async ({ request, env }: Contexte) => {
