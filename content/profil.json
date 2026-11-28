@@ -6,26 +6,26 @@
   "bio": "Étudiant en Master 2 Ingénierie Data & Cloud Computing à l'ESATIC, Abidjan, avec une base en systèmes et réseaux. Je conteneurise des applications, j'automatise leur livraison avec GitHub Actions et je les exploite en production sur AWS, Oracle Cloud et Cloudflare.",
   "recherche": "Disponible pour un stage DevOps / cloud",
   "bandeau": [
-    [
-      "Basé à",
-      "Abidjan"
-    ],
-    [
-      "Master 2",
-      "Data & Cloud · ESATIC"
-    ],
-    [
-      "{projets}",
-      "projets"
-    ],
-    [
-      "5",
-      "compétitions"
-    ],
-    [
-      "Disponible pour un",
-      "stage DevOps"
-    ]
+    {
+      "avant": "Basé à",
+      "valeur": "Abidjan"
+    },
+    {
+      "avant": "Master 2",
+      "valeur": "Data & Cloud · ESATIC"
+    },
+    {
+      "avant": "{projets}",
+      "valeur": "projets"
+    },
+    {
+      "avant": "5",
+      "valeur": "compétitions"
+    },
+    {
+      "avant": "Disponible pour un",
+      "valeur": "stage DevOps"
+    }
   ],
   "contact": {
     "email": "hamed.diakite2022@esatic.edu.ci",

@@ -73,10 +73,14 @@ describe('projets', () => {
 
   it("accepte null pour les champs optionnels d'un projet visible", async () => {
     const dir = creerContenu({
-      projets: { p: projetComplet({ architecture: null, defis: null, suite: null, medias: null, lien: null, code: null, stackDetail: null }) },
+      projets: {
+        p: projetComplet({ architecture: null, defis: null, suite: null, lien: null, code: null, stackDetail: null, statut: null, filtres: null }),
+        q: projetComplet({ medias: [{ type: 'image', legende: null, fichier: null, poster: null }] }),
+      },
     });
     const { projets } = await charger({ PORTFOLIO_CONTENT_DIR: dir });
-    expect(projets()[0].data).toMatchObject({ architecture: undefined, defis: undefined, medias: [], code: '' });
+    expect(projets()[0].data).toMatchObject({ architecture: undefined, defis: undefined, code: '', filtres: [] });
+    expect(projets()[1].data.medias).toEqual([{ type: 'image', legende: '', fichier: '', poster: '' }]);
   });
 
   it('refuse une icône inconnue', async () => {
@@ -120,6 +124,19 @@ describe('APERCU', () => {
   });
   it('vrai en développement', async () => {
     expect((await charger({ NODE_ENV: 'development' })).APERCU).toBe(true);
+  });
+});
+
+describe('profil', () => {
+  it('lit le bandeau en liste d’objets avant/valeur (format Decap)', async () => {
+    const m = await charger();
+    for (const b of m.lireProfil().bandeau) expect(b).toEqual({ avant: expect.any(String), valeur: expect.any(String) });
+  });
+  it('refuse l’ancien format en paires', async () => {
+    const { lireProfil } = await charger();
+    const dir = creerContenu({ profil: { ...lireProfil(), bandeau: [['Basé à', 'Abidjan']] } });
+    const m = await charger({ PORTFOLIO_CONTENT_DIR: dir });
+    expect(() => m.lireProfil()).toThrow(/profil\.json invalide[\s\S]*bandeau/);
   });
 });
 

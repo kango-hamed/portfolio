@@ -49,7 +49,7 @@ function valider<T>(schema: z.ZodType<T>, data: unknown, fichier: string): T {
 const texte = z.object({ titre: z.string(), texte: z.string() });
 const media = z.object({
   type: z.enum(['video', 'image']),
-  legende: z.string().default(''),
+  legende: z.string().nullish().transform((v) => v ?? ''),
   fichier: z.string().nullish().transform((v) => v ?? ''),
   poster: z.string().nullish().transform((v) => v ?? ''),
 });
@@ -165,14 +165,14 @@ export const parcours = () => toutLeParcours().filter((e) => e.visible || APERCU
 const profilSchema = z.object({
   nom: z.string(), prenom: z.string(), nomFamille: z.string(),
   role: z.string(), bio: z.string(), recherche: z.string(),
-  bandeau: z.array(z.tuple([z.string(), z.string()])),
+  bandeau: z.array(z.object({ avant: z.string(), valeur: z.string() })),
   contact: z.object({
     email: z.string(), github: z.string(), githubLabel: z.string(),
     linkedin: z.string(), linkedinLabel: z.string(), codingame: z.string(), codingameLabel: z.string(),
   }),
   cv: z.object({ fichier: z.string(), majLe: z.string() }),
   filtres: z.array(z.object({ id: z.string(), label: z.string() })),
-  competences: z.array(z.object({ groupe: z.string(), techs: z.array(z.string()), apprentissage: z.array(z.string()).default([]) })),
+  competences: z.array(z.object({ groupe: z.string(), techs: z.array(z.string()), apprentissage: z.array(z.string()).nullish().transform((v) => v ?? []) })),
   maintenant: z.array(z.object({ titre: z.string(), texte: z.string() })),
 });
 export type Profil = z.output<typeof profilSchema>;
