@@ -9,7 +9,10 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "verifier-cms": "node scripts/verifier-cms.mjs",
-    "importer": "node scripts/importer-depot.mts"
+    "importer": "node scripts/importer-depot.mts",
+    "cms": "node scripts/cms-local.mjs",
+    "apercu-local": "node scripts/apercu-local.mjs",
+    "serveur-local": "node scripts/serveur-local.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -23,6 +26,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "decap-server": "^3.11.6",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
     "yaml": "^2.9.1"

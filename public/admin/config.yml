@@ -17,6 +17,8 @@ backend:
 # Brouillon d'abord : « Enregistrer » crée une branche cms/<collection>/<slug> et une pull request ;
 # Cloudflare Pages en construit un aperçu ; « Publier » fusionne dans main (= mise en ligne).
 publish_mode: editorial_workflow
+# Test local : avec « npm run cms », Decap lit et écrit ce dossier au lieu de GitHub (seulement sur localhost).
+local_backend: true
 locale: fr
 media_folder: public/media
 public_folder: /media
@@ -29,7 +31,7 @@ collections:
       Un projet masqué (Visible en ligne : non) n'apparaît que dans les aperçus, avec la pastille « Masqué ».
       Un projet visible doit avoir titre, catégorie, accroche, résumé, points, stack et points forts :
       sinon l'aperçu échoue et indique le champ manquant.
-      Importer un dépôt GitHub : menu « Importer un dépôt GitHub » ou GitHub → Actions → « Importer ce dépôt ».
+      Importer un dépôt GitHub : lien « Importer un dépôt GitHub » en bas à droite, ou GitHub → Actions → « Importer ce dépôt ».
     folder: content/projets
     create: true
     delete: true
@@ -138,6 +140,7 @@ collections:
           Vidéos : à héberger sur Cloudflare R2 (limite de 25 Mo par fichier sur Pages), coller l'URL.
         widget: list
         required: false
+        default: []
         summary: "{{fields.type}} — {{fields.legende}}"
         fields:
           - { name: type, label: Type, widget: select, options: [image, video], default: image }
