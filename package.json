@@ -8,7 +8,8 @@
     "start": "npx serve out",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "verifier-cms": "node scripts/verifier-cms.mjs"
+    "verifier-cms": "node scripts/verifier-cms.mjs",
+    "importer": "node scripts/importer-depot.mts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -27,6 +28,7 @@
     "yaml": "^2.9.1"
   },
   "engines": {
-    "node": ">=22"
-  }
+    "node": ">=22.18"
+  },
+  "type": "module"
 }

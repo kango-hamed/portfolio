@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'zod';
-import iconesJson from '@/data/icones.json';
+import iconesJson from '../data/icones.json' with { type: 'json' };
 
 /* ======================================================================
  * Contenu du site — trois niveaux, tous dans content/ :
