@@ -20,6 +20,11 @@ describe('/api/auth', () => {
     expect(r.headers.get('Set-Cookie')).toMatch(new RegExp(`decap_oauth_state=${state};.*HttpOnly; Secure; SameSite=Lax`));
   });
 
+  it('ignore les espaces collés autour des valeurs', async () => {
+    const r = await auth({ request: new Request(`${SITE}/api/auth`), env: { GITHUB_CLIENT_ID: '  id-test \t' } });
+    expect(new URL(r.headers.get('Location')!).searchParams.get('client_id')).toBe('id-test');
+  });
+
   it('signale un client_id manquant', async () => {
     const r = await auth({ request: new Request(`${SITE}/api/auth`), env: {} });
     expect(r.status).toBe(400);
@@ -50,6 +55,16 @@ describe('/api/callback', () => {
     expect(html).toContain('e.origin !== window.location.origin');
     expect(JSON.parse(f.mock.calls[0][1].body)).toMatchObject({ client_id: 'id-test', client_secret: 'secret-test', code: 'c' });
     expect(r.headers.get('Set-Cookie')).toContain('Max-Age=0');
+  });
+
+  it('envoie à GitHub des identifiants sans espaces', async () => {
+    const f = vi.fn().mockResolvedValue(Response.json({ access_token: 'gho_test' }));
+    vi.stubGlobal('fetch', f);
+    await callback({
+      request: new Request(`${SITE}/api/callback?code=c&state=abc`, { headers: { Cookie: 'decap_oauth_state=abc' } }),
+      env: { GITHUB_CLIENT_ID: ' id-test ', GITHUB_CLIENT_SECRET: ' secret-test ' },
+    });
+    expect(JSON.parse(f.mock.calls[0][1].body)).toMatchObject({ client_id: 'id-test', client_secret: 'secret-test' });
   });
 
   it("transmet l'erreur de GitHub", async () => {

@@ -17,6 +17,13 @@
 export type Env = { GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; GITHUB_SCOPE?: string };
 export type Contexte = { request: Request; env: Env };
 
+/** Valeurs lues sans espaces autour : un copier-coller dans Cloudflare en ajoute facilement (→ client_id inconnu, 404 GitHub). */
+export const nettoyer = (env: Env): Env => ({
+  GITHUB_CLIENT_ID: env.GITHUB_CLIENT_ID?.trim(),
+  GITHUB_CLIENT_SECRET: env.GITHUB_CLIENT_SECRET?.trim(),
+  GITHUB_SCOPE: env.GITHUB_SCOPE?.trim(),
+});
+
 export const COOKIE = 'decap_oauth_state';
 
 export const redirection = (url: string) => new URL('/api/callback', url).toString();

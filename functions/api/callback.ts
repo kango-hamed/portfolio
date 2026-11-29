@@ -1,7 +1,8 @@
-import { COOKIE, type Contexte, lireCookie, pageResultat, redirection } from '../../lib/oauth.ts';
+import { COOKIE, type Contexte, nettoyer, lireCookie, pageResultat, redirection } from '../../lib/oauth.ts';
 
 /** GET /api/callback : GitHub revient ici avec ?code=…&state=… après autorisation. */
-export const onRequestGet = async ({ request, env }: Contexte) => {
+export const onRequestGet = async ({ request, env: brut }: Contexte) => {
+  const env = nettoyer(brut);
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
