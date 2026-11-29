@@ -1,7 +1,8 @@
-import { COOKIE, type Contexte, pageResultat, redirection } from '../../lib/oauth.ts';
+import { COOKIE, type Contexte, nettoyer, pageResultat, redirection } from '../../lib/oauth.ts';
 
 /** GET /api/auth : point de départ de la connexion GitHub ouvert par Decap dans une popup. */
-export const onRequestGet = async ({ request, env }: Contexte) => {
+export const onRequestGet = async ({ request, env: brut }: Contexte) => {
+  const env = nettoyer(brut);
   if (!env.GITHUB_CLIENT_ID) return pageResultat('error', { message: 'GITHUB_CLIENT_ID manquant côté Cloudflare' });
   const state = crypto.randomUUID();
   const url = new URL('https://github.com/login/oauth/authorize');
