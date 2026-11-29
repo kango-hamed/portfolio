@@ -36,22 +36,18 @@ export default function Accueil() {
               <Link href="#contact" aria-label="E-mail">@</Link>
             </div>
           </div>
-          <div className="portrait rv d1" aria-label={`Photo de ${profil.prenom}`}>
-            <svg viewBox="0 0 460 515">
+          <div className="portrait rv d1" role="img" aria-label={`Photo de ${profil.nom}`}>
+            <svg viewBox="0 0 460 515" aria-hidden="true">
               <defs>
                 <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stopColor="#f28c28" stopOpacity=".3" /><stop offset="1" stopColor="#f28c28" stopOpacity="0" /></radialGradient>
-                <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2a30" /><stop offset="1" stopColor="#17171b" /></linearGradient>
               </defs>
               <circle cx="230" cy="250" r="230" fill="url(#glow)" />
               <circle className="orbit" cx="230" cy="250" r="214" stroke="#6f9bff" strokeDasharray="180 1165" />
               <circle className="orbit" cx="230" cy="250" r="196" stroke="#f28c28" strokeDasharray="120 1112" style={{ animationDuration: '28s', animationDirection: 'reverse' }} />
               <circle className="orbit" cx="230" cy="250" r="178" stroke="#ffffff" strokeOpacity=".5" strokeDasharray="70 1050" style={{ animationDuration: '52s' }} />
               <circle cx="230" cy="250" r="160" fill="#16161a" stroke="#ffffff1f" />
-              {/* Quand tu as ta photo détourée (public/photo.png), remplace les 3 éléments suivants par :
-                  <image href="/photo.png" x="70" y="60" width="320" height="455" preserveAspectRatio="xMidYMax meet" /> */}
-              <path d="M230 150a62 62 0 1 1 0 124a62 62 0 1 1 0-124z" fill="url(#sil)" />
-              <path d="M100 515c4-110 60-178 130-178s126 68 130 178z" fill="url(#sil)" />
-              <text x="230" y="470" textAnchor="middle" fill="#9b9b98" fontFamily="Geist Mono,monospace" fontSize="13" letterSpacing="1.6">TA PHOTO ICI</text>
+              {/* Photo détourée (fond transparent) : public/portrait.webp. Elle part du bas du cadre et la tête dépasse du cercle. */}
+              <image href="/portrait.webp" x="45" y="0" width="370" height="515" preserveAspectRatio="xMidYMax meet" />
             </svg>
           </div>
           <div className="cards rv d2">
