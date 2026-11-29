@@ -198,6 +198,8 @@ tests/                      tests vitest
 
 ## Déploiement (Cloudflare Pages)
 
+Première mise en ligne, pas à pas : [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md).
+
 Le site est hébergé sur **Cloudflare Pages**, relié au dépôt GitHub `kango-hamed/portfolio` :
 
 - **Production** : chaque push (ou fusion de PR) sur `main` reconstruit et publie le site en 1–2 minutes.

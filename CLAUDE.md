@@ -4,6 +4,7 @@ Portfolio personnel de Hamed Diakité (étudiant en Master 2 Ingénierie Data & 
 pour sa recherche de **stage DevOps / cloud**. Site statique Next.js, contenu en fichiers, déployé sur Cloudflare Pages.
 Hamed est le seul à modifier le site. Langue de l'interface, du contenu, des commits et des échanges : **français**.
 
+Mise en ligne pas à pas : [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md).
 La suite du travail : décisions dans [`docs/feuille-de-route.md`](docs/feuille-de-route.md), plan détaillé (lots, tâches,
 critères de fin, actions réservées à Hamed) dans [`docs/plan-implementation.md`](docs/plan-implementation.md). Lis les deux avant de commencer.
 
@@ -98,9 +99,9 @@ Règles (implémentées dans `lib/content.ts`, à respecter partout, y compris d
 
 - ✅ Site complet : accueil, 9 projets, pages projet, parcours structuré, CV téléchargeable, effets de défilement.
 - ✅ Étape 1 : contenu restructuré en trois niveaux, `visible`, `depot`, validation à deux niveaux.
-- ✅ Lots 2A → 4B codés (dépôt public `kango-hamed/portfolio`, CI, tests, Cloudflare, `/admin`, OAuth, import) ;
-  PR empilées #1 → #8 à fusionner dans l'ordre.
-- ⏭️ Actions de Hamed puis vérifications en ligne : projet Cloudflare Pages, OAuth App + secrets, secrets d'import,
-  tests sur PC et téléphone (critères de fin des lots 2C, 3C, 4B dans `docs/plan-implementation.md`).
+- ✅ Lots 2A → 5 fusionnés dans `main` (dépôt public `kango-hamed/portfolio`, CI, tests, Cloudflare, `/admin`, OAuth, import),
+  plus l'outillage de test local (`npm run cms`, `apercu-local`, `serveur-local`), testé : brouillon → aperçu → publication.
+- ⏭️ Mise en ligne par Hamed en suivant `docs/mise-en-ligne.md` (Cloudflare Pages, OAuth App + secrets, secrets d'import),
+  puis tests sur PC et téléphone (critères de fin des lots 2C, 3C, 4B dans `docs/plan-implementation.md`).
   Points ⚠️ restant à vérifier : `CF_PAGES_BRANCH` au build, Functions déployées avec sortie `out`, lien d'aperçu dans Decap,
   PR d'import visible dans le flux éditorial. Reports : `docs/a-faire.md`.
